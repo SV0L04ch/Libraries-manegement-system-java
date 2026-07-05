@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог изданий</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Каталог</h1>
+    <div class="mb-3">
+        <a href="/user/catalog?type=books" class="btn btn-outline-primary">Книги</a>
+        <a href="/user/catalog?type=magazines" class="btn btn-outline-primary">Журналы</a>
+        <a href="/user/catalog?type=newspapers" class="btn btn-outline-primary">Газеты</a>
+        <a href="/user/events" class="btn btn-outline-info">Мероприятия</a>
+        <a href="/" class="btn btn-dark float-end">На главную</a>
+    </div>
+
+    <div th:if="${showBooks}">
+        <h2>Книги</h2>
+        <div class="row">
+            <div th:each="book : ${books}" class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${book.title}">Название</h5>
+                        <p class="card-text">Автор: <span th:text="${book.author}"></span></p>
+                        <p class="card-text">Год: <span th:text="${book.year}"></span></p>
+                        <p class="card-text">Количество: <span th:text="${book.quantity}"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${showMagazines}">
+        <h2>Журналы</h2>
+        <div class="row">
+            <div th:each="mag : ${magazines}" class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${mag.title}">Название</h5>
+                        <p class="card-text">Номер выпуска: <span th:text="${mag.issueNumber}"></span></p>
+                        <p class="card-text">Месяц: <span th:text="${mag.month}"></span></p>
+                        <p class="card-text">Год: <span th:text="${mag.year}"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${showNewspapers}">
+        <h2>Газеты</h2>
+        <div class="row">
+            <div th:each="news : ${newspapers}" class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${news.title}">Название</h5>
+                        <p class="card-text">Дата выпуска: <span th:text="${news.publicationDate}"></span></p>
+                        <p class="card-text">Язык: <span th:text="${news.language}"></span></p>
+                        <p class="card-text">Тираж: <span th:text="${news.circulation}"></span></p>
+                        <p class="card-text">Год: <span th:text="${news.year}"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
